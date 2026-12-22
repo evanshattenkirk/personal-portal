@@ -10,6 +10,7 @@ const items = [
   ["/ledgers", "Ledgers", "wallet"],
   ["/todo", "Your list", "clock"],
   ["/clips", "Clips", "star"],
+  ["/roofs", "Roofs", "roof"],
   ["/deadlines", "Actions", "check"],
   ["/links", "Library", "link"],
 ];

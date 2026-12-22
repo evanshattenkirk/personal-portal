@@ -21,6 +21,12 @@ export function Icon({
         <path d="M9 21v-8h6v8" />
       </>
     ),
+    roof: (
+      <>
+        <path d="M2 13 12 4l10 9" />
+        <path d="M5 16l7-6 7 6M8 20l4-4 4 4" />
+      </>
+    ),
     wallet: (
       <>
         <rect x="3" y="5" width="18" height="15" rx="3" />

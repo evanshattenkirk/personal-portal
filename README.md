@@ -30,6 +30,7 @@ Apply migrations in order. For an existing v1 portal, apply `0004_ledgers_tasks.
 - Library supports search, categories, pins, private web destinations, and local access instructions. Local paths are copyable references, not browser-accessible file links.
 
 - Clip Farm (`/clips`) runs the clipping business: a keyboard review queue where nothing posts until approved, campaigns ranked by budget left per clipper, per-account kill/scale signals, payout eligibility, and an earn → hold → withdrawable money timeline. The clipping pipeline feeds it through `/api/agent/clips`. v1.1 adds stats history (budget runway, pool pace, day-7 refit), launch speed and late-submission tracking, per-account posting caps, format experiments and phone-playable previews. Needs migrations `0011_clip_farm.sql` and `0012_clip_farm_history.sql`; see `docs/clip-farm.md`.
+- Roof Leads (`/roofs`) tracks lead packs by county, a call list with follow-ups, and who bought what. It loads from an import file that never enters this repository. Needs migration `0013_roof_leads.sql`; see `docs/roof-leads.md`.
 
 ## Architecture
 

@@ -24,7 +24,7 @@ export const clipTables: Record<ClipEntity, string> = {
   payouts: "clip_payouts",
 };
 
-type Kind =
+export type FieldKind =
   | "text"
   | "longtext"
   | "url"
@@ -41,7 +41,7 @@ const ACCOUNT_STATUS = ["warming", "active", "paused", "killed"] as const;
 const CLIP_STATUS = ["review", "approved", "posted", "submitted", "rejected", "archived"] as const;
 const PAYOUT_STATUS = ["pending", "hold", "withdrawable", "paid"] as const;
 
-export const clipSchema: Record<ClipEntity, Record<string, Kind>> = {
+export const clipSchema: Record<ClipEntity, Record<string, FieldKind>> = {
   campaigns: {
     id: "text",
     name: "text",
@@ -171,7 +171,8 @@ const defaults: Record<ClipEntity, Record<string, unknown>> = {
 
 const LIMITS = { text: 200, longtext: 4000 };
 
-function coerce(key: string, kind: Kind, v: unknown): unknown {
+/** Checks and cleans one field. Shared with the Roof Leads records. */
+export function coerce(key: string, kind: FieldKind, v: unknown): unknown {
   if (v === undefined || v === null || v === "") return null;
   if (typeof kind === "object") {
     const s = String(v);
