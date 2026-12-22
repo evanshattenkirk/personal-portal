@@ -2879,7 +2879,10 @@ tr.cf-click:hover {
 .signout .button {
   white-space: nowrap;
 }
-@media (min-width: 1001px) and (max-width: 1320px) {
+.profile-dot {
+  flex: none;
+}
+@media (min-width: 1001px) and (max-width: 1400px) {
   .nav-wrap nav a svg {
     display: none;
   }
