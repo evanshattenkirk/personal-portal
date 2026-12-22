@@ -245,7 +245,8 @@ export function mergeImport<K extends "packs" | "roofers">(
 export interface RoofImport {
   version: 1;
   generatedAt: string | null;
-  packs: { pack: Record<string, unknown>; leads: Record<string, unknown>[] }[];
+  /** `leads` is null when the file has none for that pack: saved leads are left alone. */
+  packs: { pack: Record<string, unknown>; leads: Record<string, unknown>[] | null }[];
   roofers: Record<string, unknown>[];
 }
 
@@ -272,8 +273,10 @@ export function parseRoofImport(text: string): RoofImport {
     const { leads, ...pack } = p ?? {};
     const { id } = mergeImport("packs", null, pack, now);
     once(id);
-    const list = Array.isArray(leads) ? leads : [];
-    const clean = list.map((l, i) => {
+    if (leads === undefined) return { pack, leads: null };
+    // Anything else that isn't a list is a broken file, not an empty pack.
+    if (!Array.isArray(leads)) throw new Error(`${id}: leads must be a list.`);
+    const clean = leads.map((l, i) => {
       try {
         const lead = validateRoofRecord("leads", { ...l, packId: id, position: i });
         once(lead.id!);

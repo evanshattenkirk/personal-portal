@@ -25,8 +25,9 @@ create table if not exists public.roof_packs (
   created_at timestamptz not null default now()
 );
 
+-- Keyed by pack and id, so importing one pack can't take a lead from another.
 create table if not exists public.roof_leads (
-  id text primary key,
+  id text not null,
   user_id uuid not null references auth.users (id) on delete cascade default auth.uid(),
   pack_id text not null references public.roof_packs (id) on delete cascade,
   position integer not null default 0,
@@ -49,7 +50,8 @@ create table if not exists public.roof_leads (
   map_url text,
   parcel_id text,
   import_batch text,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  primary key (pack_id, id)
 );
 create index if not exists roof_leads_pack on public.roof_leads (pack_id, position);
 
@@ -103,6 +105,9 @@ create table if not exists public.roof_sales (
   created_at timestamptz not null default now()
 );
 create index if not exists roof_sales_pack on public.roof_sales (pack_id);
+-- Two tabs can't both promise the same pack.
+create unique index if not exists roof_sales_one_agreed
+  on public.roof_sales (pack_id) where status = 'agreed';
 
 -- Same walls as every other table: per-user rows, plus the owner-only
 -- restrictive policy from 0009, and no anon access.

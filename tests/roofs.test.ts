@@ -156,7 +156,11 @@ test("a bad import file is refused before anything is saved", () => {
     ...over,
   });
   const ok = parseRoofImport(file());
-  assert.equal(ok.packs[0].leads[0].packId, "fl-x-1");
+  assert.equal(ok.packs[0].leads![0].packId, "fl-x-1");
+  const only = (leads: unknown) => file({ packs: [{ id: "p", state: "FL", county: "X", leads }] });
+  assert.equal(parseRoofImport(only(undefined)).packs[0].leads, null);
+  assert.throws(() => parseRoofImport(only(null)), /p: leads must be a list/);
+  assert.throws(() => parseRoofImport(only({})), /p: leads must be a list/);
   assert.throws(() => parseRoofImport("nope"), /isn't a portal import/);
   assert.throws(() => parseRoofImport(file({ version: 2 })), /isn't a portal import/);
   assert.throws(() => parseRoofImport(file({ packs: [{ id: "p", state: "FL", county: "X", leads: [{ id: "l" }] }] })), /p, lead 1: address/);

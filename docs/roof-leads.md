@@ -37,7 +37,8 @@ before anything is saved. Importing again is safe:
   (the row's `edited` list).
 - Call status, follow-ups and notes never come from the file.
 - A pack's leads are replaced by the ones in the file. Old leads are removed
-  only after every new one is saved.
+  only after every new one is saved. A pack with no `leads` field keeps the
+  leads it has; anything there that isn't a list is refused.
 - A pack someone has agreed to buy keeps the leads it was sold with.
 - Packs and companies missing from the file are left alone.
 

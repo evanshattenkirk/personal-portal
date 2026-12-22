@@ -81,6 +81,9 @@ async function store<K extends RoofEntity>(
     .from(roofTables[entity])
     .upsert(records.map((r) => ({ ...toRoofRow(entity, r), user_id: uid })))
     .select("*");
+  // 23505 = the one-agreed-sale-per-pack index: another tab got there first.
+  if (error?.code === "23505" && entity === "sales")
+    throw new Error("This pack was just promised to someone else. Reload to see that sale.");
   if (error || !data) {
     console.error("Roof Leads save failed", roofTables[entity], error?.code);
     throw new Error("Could not save. Check that migration 0013 has run.");

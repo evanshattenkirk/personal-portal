@@ -218,6 +218,10 @@ function useRoofs(initial: RoofData) {
               savePack(next);
               continue;
             }
+            if (!leads) {
+              savePack(next);
+              continue;
+            }
             d.leads = [
               ...d.leads.filter((l) => l.packId !== next.id),
               ...(leads as unknown as RoofLead[]),
@@ -231,6 +235,7 @@ function useRoofs(initial: RoofData) {
             locked.push(packName(saved.pack));
             continue;
           }
+          if (!leads) continue;
           const batch = crypto.randomUUID();
           for (let at = 0; at < leads.length; at += 200)
             await unwrap(importLeads(saved.pack.id, batch, leads.slice(at, at + 200)));
