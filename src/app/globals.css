@@ -2882,7 +2882,7 @@ tr.cf-click:hover {
 .profile-dot {
   flex: none;
 }
-@media (min-width: 1001px) and (max-width: 1400px) {
+@media (min-width: 701px) and (max-width: 1400px) {
   .nav-wrap nav a svg {
     display: none;
   }
