@@ -2873,3 +2873,118 @@ tr.cf-click:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Nine nav items: keep each on one line, and drop extras on small laptops. */
+.nav-wrap nav a,
+.signout .button {
+  white-space: nowrap;
+}
+.profile-dot {
+  flex: none;
+}
+@media (min-width: 701px) and (max-width: 1400px) {
+  .nav-wrap nav a svg {
+    display: none;
+  }
+}
+button.text-link {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+/* ---------- Roof Leads (/roofs), on top of the Clip Farm styles ---------- */
+.rl-import {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  max-width: 260px;
+  text-align: right;
+}
+.rl-counties {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.rl-pack {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.rl-pack:hover {
+  background: var(--sand);
+}
+.rl-pack small {
+  display: block;
+  margin: 3px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.rl-pack b,
+.rl-price {
+  font: 20px Georgia, serif;
+  white-space: nowrap;
+}
+.rl-detail {
+  margin-top: 16px;
+}
+.rl-notes {
+  margin: 10px 0;
+  white-space: pre-line;
+}
+.rl-roofer p {
+  margin-top: 5px;
+  max-width: 720px;
+}
+.rl-research summary {
+  margin-top: 5px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.rl-phone {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 8px;
+}
+.rl-more {
+  margin-top: 16px;
+}
+.rl-table {
+  min-width: 760px;
+}
+.rl-check {
+  display: block;
+  margin-top: 4px;
+}
+.rl-sale {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.rl-sale:first-of-type {
+  border-top: 0;
+}
+@media (max-width: 760px) {
+  .rl-import {
+    justify-items: start;
+    text-align: left;
+  }
+  .rl-counties {
+    grid-template-columns: 1fr;
+  }
+  .rl-phone {
+    justify-items: start;
+  }
+}
